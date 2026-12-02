@@ -1,66 +1,36 @@
 # LLM Fundamentals
 
-A hands-on learning project exploring the fundamentals of Large Language Models (LLMs) using the OpenAI API and Python.
+Three Python exercises covering chat, structured output, and tool calling with the OpenAI API.
 
-## 📚 Topics Covered
+## Problem
 
-### 1. LLM Basics (`1.llm_basic.py`)
-- Single-turn API calls with `gpt-4o`
-- Multi-turn conversations (message history)
-- System prompts, temperature, and max tokens
-- Token usage tracking (input/output/total)
-- Streaming responses with `gpt-4.1-mini`
+Explore how to carry conversational context, validate model output, and use external data in a response.
 
-### 2. Structured Output (`2.structured_output.py`)
-- Getting plain text responses from the API
-- Converting LLM output to structured JSON using **Pydantic** models
-- Schema-constrained generation with `responses.parse()`
+## Tech stack
 
-### 3. Tool Calling / Function Calling (`3.tool_call.py`)
-- Role prompting with detailed system instructions
-- Defining tools (functions) for the model to call
-- Real-world integration: **OpenWeather API** for live weather data
-- Tool call loop: model decides when to call a tool, processes the result, and generates a natural language answer
-- Interactive CLI chat interface
+Python, OpenAI SDK, Pydantic, Requests, python-dotenv
 
-## 🛠️ Setup
+## Features
 
-### Prerequisites
-- Python 3.10+
-- An [OpenAI API key](https://platform.openai.com/api-keys)
-- An [OpenWeather API key](https://openweathermap.org/api) (for the weather tool demo)
+The exercises demonstrate multi-turn conversation, streaming, token usage, schema-constrained output, and a weather lookup tool.
 
-### Installation
+## Approach
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/llm-fundamentals.git
-   cd llm-fundamentals
-   ```
+The structured-output example parses into Pydantic models. The weather demo executes model-requested lookups against OpenWeatherMap.
 
-2. **Create a virtual environment**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate    # Linux/macOS
-   venv\Scripts\activate       # Windows
-   ```
+## Run locally
 
-3. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
+Clone the repository and create a virtual environment.
 
-4. **Set up environment variables**
+```bash
+git clone https://github.com/Sunkara-saivardhan/llm-s_fundametals.git
+cd llm-s_fundametals
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-   Create a `.env` file in the project root:
-   ```
-   OPENAI_API_KEY="your-openai-api-key"
-   OPENWEATHER_API_KEY="your-openweather-api-key"
-   ```
-
-## 🚀 Usage
-
-Run any script directly:
+Use Python 3.10+. Before running, configure `OPENAI_API_KEY` in a local `.env` file. The weather demo also needs `OPENWEATHER_API_KEY`. The scripts can be run individually.
 
 ```bash
 python 1.llm_basic.py
@@ -68,15 +38,12 @@ python 2.structured_output.py
 python 3.tool_call.py
 ```
 
-The weather assistant (`3.tool_call.py`) runs as an interactive chat — type a city name to get live weather, or type `exit` to quit.
+## Project structure
 
-## 📦 Dependencies
+`1.llm_basic.py` covers chat and streaming, `2.structured_output.py` covers schemas, and `3.tool_call.py` runs the weather demo.
 
-- **openai** — Official OpenAI Python SDK
-- **python-dotenv** — Load environment variables from `.env`
-- **pydantic** — Data validation and structured output schemas
-- **requests** — HTTP client for the OpenWeather API
+## Screenshot
 
-## 📄 License
+<!-- Add a screenshot in docs/ or assets/ and link it here. -->
 
-This project is for educational purposes.
+_Sample structured response from the CLI to be added._
